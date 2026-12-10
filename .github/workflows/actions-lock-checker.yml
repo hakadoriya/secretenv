@@ -1,0 +1,34 @@
+name: actions-lock-checker
+#     ^^^^^^^^^^^^^^^^^^^^
+# https://github.com/organization/repository/workflows/actions-lock-checker/badge.svg
+#                                                      ^^^^^^^^^^^^^^^^^^^^
+
+# NOTE: Verify that .github/workflows/actions.lock covers every action used by the workflows
+# ref. https://github.com/github/gh-actions-lock
+
+on:
+  push:
+    branches:
+      - main
+    # NO paths filter
+  pull_request:
+    # NO paths filter
+  workflow_dispatch:
+
+# NOTE: If commit & push continuously, cancel the workflow other than the latest commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.base_ref }}-${{ github.head_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  actions-lock-checker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
