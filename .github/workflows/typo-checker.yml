@@ -28,7 +28,7 @@ jobs:
   typo-checker: # NOTE: for Branch protection rule `Status checks that are required.`
     runs-on: ubuntu-latest # ref. https://docs.github.com/en/free-pro-team@latest/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: DEBUG
         shell: bash
         run: |
@@ -43,4 +43,4 @@ jobs:
           ================================================================
           DEBUG_DOC
       - name: Check spelling
-        uses: crate-ci/typos@master
+        uses: crate-ci/typos@v1.53.0
